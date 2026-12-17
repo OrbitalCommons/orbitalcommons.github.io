@@ -1,7 +1,7 @@
 /* StratumZero hardware page: hero, signal-flow diagram, 3D viewer, subsystem cards, gallery. */
 .sz-head .project-art.sz-hero { margin: 0; align-self: center; }
 .sz-hero img { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .55)); }
-.sz-hero figcaption, .sz-diagram figcaption, .sz-wide figcaption, .sz-gallery figcaption {
+.sz-hero figcaption, .sz-diagram figcaption, .sz-wide figcaption, .sz-gallery figcaption, .sz-case figcaption {
   font: .7rem/1.4 var(--mono); letter-spacing: .08em; color: var(--ink-3); margin-top: .6rem;
 }
 .sz-status { font: .8rem var(--mono); color: var(--accent-2); margin-top: 1.2rem; }
@@ -79,6 +79,19 @@
 
 .sz-wide { margin: 1rem 0 1.4rem; }
 .sz-wide img { width: 100%; height: auto; }
+.sz-video { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #000; border-radius: 10px; overflow: hidden; }
+.sz-video img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter .2s; }
+.sz-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: .55rem; padding: .7rem 1.2rem .7rem .9rem;
+  border-radius: 999px; background: rgba(5, 7, 13, .78); color: #fff; font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, .35); transition: background .2s, border-color .2s;
+}
+.sz-video:hover img, .sz-video:focus-visible img { filter: brightness(.8); }
+.sz-video:hover .sz-play, .sz-video:focus-visible .sz-play { background: var(--accent); border-color: var(--accent); color: #05070d; }
+.sz-video:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sz-case { margin: 1.2rem 0 1.4rem; max-width: 560px; }
+.sz-case img { width: 100%; height: auto; border-radius: 10px; }
 
 /* gallery */
 .sz-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.2rem; margin-top: 1.2rem; }

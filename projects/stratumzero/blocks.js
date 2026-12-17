@@ -52,7 +52,7 @@ export const BLOCKS = [
     id: 'display',
     name: 'Optical time word',
     color: '#73daca',
-    summary: '64 green LEDs: the fraction of the current UTC second as a 16-bit binary word, repeated in four rows.',
+    summary: '64 green LEDs: the fraction of the current UTC second as a 16-bit word in binary or Gray code, repeated in four rows.',
     detail: 'Bit 15 is on the left. The least significant bit flips every 1/65536 s (15.26 µs), so a camera exposure that sees the array has the UTC time of its own capture written into the picture, and a rolling-shutter sensor sees the word change part-way down the frame. The four rows are identical, not multiplexed. Each LED has its own 470 Ω resistor, a 47 pF speed-up capacitor and a 100 nF bypass, laid out identically so every LED switches the same way.',
     parts: {
       U3: 'SN74LVC541 octal buffer: eight FPGA bits to the column switches, with a shared output-enable that blanks the array.',
@@ -91,11 +91,11 @@ export const BLOCKS = [
     id: 'power',
     name: 'USB-C power',
     color: '#f7768e',
-    summary: 'USB-C negotiates 5 V / 3 A, and an eFuse gates and measures everything except the module.',
-    detail: 'The PD controller only ever requests 5 V: the module and the input dividers sit on VBUS directly. The ESP32 reads the negotiated contract over I²C before it turns on the switched 5 V domain, then brings the GNSS, OCXO and display rails up one at a time while it watches the eFuse\'s current monitor. Native USB data runs through to the ESP32-S2.',
+    summary: 'USB-C negotiates 5 V from any PD source offering 1.5 A or more, and an eFuse gates and measures everything except the module.',
+    detail: 'The PD controller only ever requests 5 V: the module and the input dividers sit on VBUS directly. The ESP32 reads the negotiated contract over I²C and accepts anything from 1.5 A up, so a laptop USB-C port runs it. It then turns on the switched 5 V domain and brings the GNSS, OCXO and display rails up one at a time while it watches the eFuse\'s current monitor, tripping the rails at 1.0 A. Native USB data runs through to the ESP32-S2.',
     parts: {
       J3: 'USB-C receptacle: power and full-speed USB data.',
-      U11: 'HUSB238 USB PD sink controller, fixed to a 5 V / 3 A request.',
+      U11: 'HUSB238 USB PD sink controller, fixed to a 5 V request; the firmware accepts any contract of 1.5 A or more.',
       U14: 'TPS259531 eFuse: the switched 5 V domain, a 2.48 A limit, a 12 ms soft start and a current mirror to the ESP32\'s ADC.',
       U1: 'USBLC6-2 ESD protection on the USB data pair.',
       D1: 'Power indicator.'
