@@ -62,3 +62,20 @@ test('the StratumZero legal notes are linked from the footer', async ({ page }) 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Legal notes');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
 });
+
+test('the StratumZero launch video loads nothing from YouTube until it is played', async ({ page }) => {
+  const youtube = [];
+  await page.route(/youtube(-nocookie)?\.com|ytimg\.com/, route => {
+    youtube.push(route.request().url());
+    return route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>stub</title>' });
+  });
+  await page.goto('/projects/stratumzero/');
+  const play = page.getByRole('link', { name: 'Play the launch video' });
+  await play.scrollIntoViewIfNeeded();
+  await expect(play).toHaveAttribute('href', 'https://youtu.be/Pyq8uEq65AM');
+  expect(youtube).toEqual([]);
+  await play.click();
+  const frame = page.locator('#video iframe');
+  await expect(frame).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/Pyq8uEq65AM\?autoplay=1/);
+  await expect(frame).toHaveAttribute('title', 'StratumZero launch video');
+});

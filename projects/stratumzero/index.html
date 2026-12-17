@@ -31,6 +31,7 @@
       { "imports": { "three": "./vendor/three.module.min.js" } }
     </script>
     <script type="module" src="viewer.js"></script>
+    <script type="module" src="video.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -108,11 +109,13 @@
           <section id="video" aria-labelledby="video-title">
             <h2 id="video-title">Launch video</h2>
             <figure class="sz-wide">
-              <video controls preload="none" playsinline width="1920" height="1080" poster="video/stratumzero-launch-poster.webp" aria-label="StratumZero launch video, 78 seconds">
-                <source src="video/stratumzero-launch.mp4" type="video/mp4" />
-                <a href="video/stratumzero-launch.mp4">Download the launch video (MP4, 13 MB)</a>
-              </video>
-              <figcaption>78 SECONDS · WITH SOUND</figcaption>
+              <a class="sz-video" href="https://youtu.be/Pyq8uEq65AM" data-youtube="Pyq8uEq65AM"
+                ><img src="img/video-poster-1280.webp" srcset="img/video-poster-800.webp 800w, img/video-poster-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 900px" width="1280" height="720" alt="" loading="lazy" decoding="async" /><span class="sz-play"
+                  ><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg
+                  ><span>Play the launch video</span></span
+                ></a
+              >
+              <figcaption>78 SECONDS · WITH SOUND · PLAYS FROM YOUTUBE</figcaption>
             </figure>
           </section>
 
