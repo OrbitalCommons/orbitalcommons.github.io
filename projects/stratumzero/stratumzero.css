@@ -1,7 +1,7 @@
 /* StratumZero hardware page: hero, signal-flow diagram, 3D viewer, subsystem cards, gallery. */
 .sz-head .project-art.sz-hero { margin: 0; align-self: center; }
 .sz-hero img { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .55)); }
-.sz-hero figcaption, .sz-diagram figcaption, .sz-wide figcaption, .sz-gallery figcaption {
+.sz-hero figcaption, .sz-diagram figcaption, .sz-wide figcaption, .sz-gallery figcaption, .sz-case figcaption {
   font: .7rem/1.4 var(--mono); letter-spacing: .08em; color: var(--ink-3); margin-top: .6rem;
 }
 .sz-status { font: .8rem var(--mono); color: var(--accent-2); margin-top: 1.2rem; }
@@ -78,7 +78,10 @@
 .sz-block p { margin: 0 0 .7rem; font-size: .93rem; color: var(--ink-2); }
 
 .sz-wide { margin: 1rem 0 1.4rem; }
-.sz-wide img { width: 100%; height: auto; }
+.sz-wide img, .sz-wide video { width: 100%; height: auto; }
+.sz-wide video { display: block; background: #000; border-radius: 10px; }
+.sz-case { margin: 1.2rem 0 1.4rem; max-width: 560px; }
+.sz-case img { width: 100%; height: auto; border-radius: 10px; }
 
 /* gallery */
 .sz-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.2rem; margin-top: 1.2rem; }
