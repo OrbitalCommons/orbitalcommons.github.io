@@ -67,7 +67,7 @@ body { background:
 }
 
 /* Pipeline */
-.pipeline { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; gap: 1rem;
+.pipeline { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1rem;
   grid-template-columns: repeat(6, 1fr); position: relative; counter-reset: s; }
 /* The track runs from the first icon's centre to the last icon's centre. */
 .pipeline::before { content: ""; position: absolute; left: 27px; right: calc((100% - 5rem) / 6 - 27px); top: 64px; height: 1px;
