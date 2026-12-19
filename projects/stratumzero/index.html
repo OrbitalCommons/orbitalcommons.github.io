@@ -31,6 +31,7 @@
       { "imports": { "three": "./vendor/three.module.min.js" } }
     </script>
     <script type="module" src="viewer.js"></script>
+    <script type="module" src="video.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -80,9 +81,10 @@
       <div class="project-body">
         <nav class="project-index" aria-label="On this page">
           <p>On this page</p>
-          <a href="#overview">Overview</a><a href="#system">System</a><a href="#explore">3D board</a
-          ><a href="#blocks">Subsystems</a><a href="#reading">Reading the time</a
-          ><a href="#api">API</a><a href="#gallery">Renders</a><a href="#quote">Request a Quote</a>
+          <a href="#overview">Overview</a><a href="#video">Video</a><a href="#system">System</a
+          ><a href="#explore">3D board</a><a href="#blocks">Subsystems</a
+          ><a href="#reading">Reading the time</a><a href="#api">API</a><a href="#gallery">Renders</a
+          ><a href="#downloads">Downloads</a><a href="#quote">Request a Quote</a>
         </nav>
         <div class="project-content">
           <section id="overview" aria-labelledby="overview-title">
@@ -102,6 +104,19 @@
               <a href="https://github.com/OrbitalCommons/affogato">Affogato</a>, an open ESP32 + iCE40
               module that plugs into it.
             </p>
+          </section>
+
+          <section id="video" aria-labelledby="video-title">
+            <h2 id="video-title">Launch video</h2>
+            <figure class="sz-wide">
+              <a class="sz-video" href="https://youtu.be/Pyq8uEq65AM" data-youtube="Pyq8uEq65AM"
+                ><img src="img/video-poster-1280.webp" srcset="img/video-poster-800.webp 800w, img/video-poster-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 900px" width="1280" height="720" alt="" loading="lazy" decoding="async" /><span class="sz-play"
+                  ><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg
+                  ><span>Play the launch video</span></span
+                ></a
+              >
+              <figcaption>78 SECONDS · WITH SOUND · PLAYS FROM YOUTUBE</figcaption>
+            </figure>
           </section>
 
           <section id="system" aria-labelledby="system-title">
@@ -134,7 +149,7 @@
                   <rect x="20" y="280" width="190" height="78" rx="10" style="--c:#ff9e64" />
                   <text x="115" y="312">Trigger in</text><text x="115" y="336" class="d-sub">0–5 V SMA input</text>
                   <rect x="20" y="380" width="190" height="70" rx="10" style="--c:#f7768e" />
-                  <text x="115" y="410">USB-C power</text><text x="115" y="432" class="d-sub">PD 5 V / 3 A · eFuse</text>
+                  <text x="115" y="410">USB-C power</text><text x="115" y="432" class="d-sub">PD 5 V, 1.5 A or more · eFuse</text>
                 </g>
                 <rect x="300" y="24" width="330" height="430" rx="16" class="d-module" />
                 <text x="465" y="50" class="d-label">Affogato compute module</text>
@@ -324,10 +339,12 @@
                 <div>
                   <h3>USB-C power</h3>
                   <p>
-                    A PD sink controller asks only for 5 V / 3 A. The ESP32 reads the negotiated
-                    contract before it closes an eFuse onto the switched 5 V domain (2.48 A limit,
-                    soft start, current monitor), then brings up the GNSS, oscillator and display
-                    rails in turn. USB data goes straight to the ESP32-S2 for flashing and a console.
+                    A PD sink controller asks only for 5 V. The ESP32 reads the negotiated contract
+                    and starts on any source that offers 1.5 A or more, so a laptop port is enough.
+                    It then closes an eFuse onto the switched 5 V domain (soft start, current
+                    monitor) and brings up the GNSS, oscillator and display rails in turn, tripping
+                    them at 1.0 A. A cold start peaks near 0.5 A. USB data goes straight to the
+                    ESP32-S2 for flashing and a console.
                   </p>
                 </div>
               </article>
@@ -360,6 +377,13 @@
               different moment, so the word visibly changes part-way down the frame, and the rows
               where low bits flip measure the sensor's line time and place each line on the UTC
               timeline. The four rows are redundant copies, so a partly hidden array still reads.
+            </p>
+            <p>
+              The word can also be shown in <strong>Gray code</strong>, where only one LED changes
+              from one tick to the next. In binary a carry can flip many bits at once, so an exposure
+              that lands on a transition can read a word far from either neighbour. In Gray code it
+              reads as one of the two neighbouring ticks, off by at most 15.26 µs. Binary is the
+              default; switch modes in the web interface or through the API.
             </p>
             <p>
               The hardware sets the reference. A fast photodiode measures each LED's edge against the
@@ -449,6 +473,41 @@ curl -s -X POST $DEV/api/calibration/session -d '{"action":"stop"}'</code></pre>
                 <figcaption>Carrier underside: the LED supply buses and ground plane.</figcaption>
               </figure>
             </div>
+          </section>
+
+          <section id="downloads" aria-labelledby="downloads-title">
+            <h2 id="downloads-title">Source and downloads</h2>
+            <p>
+              Everything is open under the MIT licence: the board, the FPGA design, the firmware,
+              the update tool, the manual and the case, all in
+              <a href="https://github.com/OrbitalCommons/stratumzero">OrbitalCommons/stratumzero</a>.
+            </p>
+            <ul class="sz-list">
+              <li>
+                <strong>Latest release, v0.2.0.</strong>
+                <a href="https://github.com/OrbitalCommons/stratumzero/releases/tag/v0.2.0">Release notes and files</a>:
+                firmware, the <code>sz-update</code> tool for Linux and Windows, and the
+                <a href="https://github.com/OrbitalCommons/stratumzero/releases/download/v0.2.0/StratumZero-manual-v0.2.0.pdf">user manual (PDF)</a>.
+              </li>
+              <li>
+                <strong>Updates over the network.</strong>
+                <code>sz-update &lt;device address&gt; &lt;firmware.bin&gt;</code> uploads new firmware
+                over Wi-Fi and confirms the restart. If the new firmware fails to start, the device
+                goes back to the previous one by itself. Settings and saved networks carry over. On a
+                Mac, build the tool from source; the release notes give the three commands.
+              </li>
+              <li>
+                <strong>3D-printable case.</strong>
+                A shell with clear windows over the LEDs and OLED, and a backplate:
+                <a href="https://github.com/OrbitalCommons/stratumzero/raw/main/boards/stratumzero/case/export/calibrator_case_front_shell.3mf">front shell (3MF)</a>,
+                <a href="https://github.com/OrbitalCommons/stratumzero/raw/main/boards/stratumzero/case/export/calibrator_case_backplate.3mf">backplate (3MF)</a>,
+                and <a href="https://github.com/OrbitalCommons/stratumzero/tree/main/boards/stratumzero/case">STLs, source and renders</a>.
+              </li>
+            </ul>
+            <figure class="sz-case">
+              <img src="img/case-front-860.webp" width="860" height="760" alt="Render of the 3D-printed case: a dark shell with clear windows over the four rows of LEDs and the OLED, on its backplate, with the SMA connectors out the side" loading="lazy" decoding="async" />
+              <figcaption>The printed case, rendered from its source model.</figcaption>
+            </figure>
           </section>
 
           <section id="quote" class="sz-quote" aria-label="Request a quote">
