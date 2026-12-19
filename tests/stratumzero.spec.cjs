@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-// The unlinked StratumZero hardware page: 3D viewer, reduced motion, reflow.
+// The StratumZero hardware page: 3D viewer, reduced motion, reflow.
 // The model renders in software on CI runners, which is slow (and crashes Firefox's
 // headless WebGL), so the WebGL tests run once, in desktop Chromium, with auto-rotate
 // off so frames are only drawn on interaction.
@@ -51,9 +51,11 @@ test('the StratumZero page reflows at 320 px with 200% text', async ({ page }) =
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('the StratumZero page stays out of search indexes', async ({ page }) => {
-  await page.goto('/projects/stratumzero/');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+test('the StratumZero page is listed on the home page and open to search engines', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#projects').getByRole('link', { name: 'StratumZero', exact: true }).click();
+  await expect(page).toHaveURL(/\/projects\/stratumzero\/$/);
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
 
 test('the StratumZero legal notes are linked from the footer', async ({ page }) => {
