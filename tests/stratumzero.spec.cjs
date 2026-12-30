@@ -47,7 +47,9 @@ test('the StratumZero page reflows at 320 px with 200% text', async ({ page }) =
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto('/projects/stratumzero/');
   await page.addStyleTag({ content: 'html { font-size: 200% !important }' });
-  for (const id of ['system', 'explore', 'blocks', 'gallery']) await page.locator('#' + id).scrollIntoViewIfNeeded();
+  for (const id of ['applications', 'system', 'explore', 'blocks', 'specs', 'gallery', 'editions', 'quote']) {
+    await page.locator('#' + id).scrollIntoViewIfNeeded();
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -63,6 +65,26 @@ test('the StratumZero legal notes are linked from the footer', async ({ page }) 
   await page.locator('footer').getByRole('link', { name: 'Legal' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Legal notes');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+});
+
+test('the StratumZero editions and procurement PDFs are linked and served locally', async ({ page, request }) => {
+  await page.goto('/projects/stratumzero/');
+  await expect(page.locator('#editions')).toContainText('$3,000');
+  await expect(page.locator('#editions')).toContainText('$6,000');
+  await expect(page.locator('#editions')).toContainText('$950');
+  const pdfs = [
+    '/projects/stratumzero/docs/StratumZero-datasheet.pdf',
+    '/projects/stratumzero/docs/StratumZero-sole-source-justification.pdf',
+    '/projects/stratumzero/docs/StratumZero-calibration-certificate-sample.pdf',
+  ];
+  for (const pdf of pdfs) {
+    const res = await request.get(pdf);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('application/pdf');
+  }
+  const faq = page.locator('#quote details').first();
+  await faq.locator('summary').click();
+  await expect(faq).toHaveAttribute('open', '');
 });
 
 test('the StratumZero launch video loads nothing from YouTube until it is played', async ({ page }) => {

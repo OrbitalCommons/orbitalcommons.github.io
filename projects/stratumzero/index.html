@@ -67,10 +67,11 @@
             ><span>16-bit optical word</span><span>NTP server</span>
           </div>
           <div class="actions">
-            <a class="btn primary" href="#explore">Explore the board in 3D <span aria-hidden="true">↓</span></a
-            ><a class="btn" href="#system">How it works</a>
+            <a class="btn primary" href="#editions">Early Access — $3,000 <span aria-hidden="true">↓</span></a
+            ><a class="btn" href="#explore">Explore in 3D</a
+            ><a class="btn" href="docs/StratumZero-datasheet.pdf">Datasheet (PDF)</a>
           </div>
-          <p class="sz-status">Beta release.</p>
+          <p class="sz-status">Early Access · 50 serialized Rev A units ($3,000) ahead of the $6,000 CNC aluminum Pro Edition.</p>
         </div>
         <figure class="project-art sz-hero">
           <img src="img/hero-1200.webp" srcset="img/hero-700.webp 700w, img/hero-1200.webp 1200w, img/hero-2000.webp 2000w" sizes="(max-width: 900px) 100vw, 560px" width="2000" height="1164" alt="The StratumZero carrier board at an angle: four rows of sixteen LEDs on the left, the OLED, oscillator and connectors on the right" fetchpriority="high" decoding="async" />
@@ -80,10 +81,11 @@
       <div class="project-body">
         <nav class="project-index" aria-label="On this page">
           <p>On this page</p>
-          <a href="#overview">Overview</a><a href="#video">Video</a><a href="#system">System</a
-          ><a href="#explore">3D board</a><a href="#blocks">Subsystems</a
-          ><a href="#reading">Reading the time</a><a href="#api">API</a><a href="#gallery">Renders</a
-          ><a href="#downloads">Downloads</a><a href="#quote">Request a Quote</a>
+          <a href="#overview">Overview</a><a href="#applications">Applications</a><a href="#video">Video</a
+          ><a href="#system">System</a><a href="#explore">3D board</a><a href="#blocks">Subsystems</a
+          ><a href="#reading">Reading the time</a><a href="#specs">Accuracy</a><a href="#api">API</a
+          ><a href="#gallery">Renders</a><a href="#downloads">Downloads</a
+          ><a href="#editions">Editions &amp; pricing</a><a href="#quote">Procurement</a>
         </nav>
         <div class="project-content">
           <section id="overview" aria-labelledby="overview-title">
@@ -103,6 +105,48 @@
               <a href="https://github.com/OrbitalCommons/affogato">Affogato</a>, an open ESP32 + iCE40
               module that plugs into it.
             </p>
+          </section>
+
+          <section id="applications" aria-labelledby="applications-title">
+            <h2 id="applications-title">What teams measure with it</h2>
+            <p>
+              PTP and NTP sync computer clocks, not photons. StratumZero puts an absolute UTC
+              reference directly in the optical path alongside hardware-timestamped electrical I/O.
+            </p>
+            <div class="sz-apps">
+              <article class="sz-app" style="--c:#7aa2f7">
+                <p class="sz-tag">Robotics &amp; autonomy</p>
+                <h3>Glass-to-timestamp &amp; sensor fusion</h3>
+                <p>
+                  Measure true end-to-end camera latency, ISP buffering, and camera-to-IMU or LiDAR
+                  offset against UTC without building a custom timing rig.
+                </p>
+              </article>
+              <article class="sz-app" style="--c:#9ece6a">
+                <p class="sz-tag">Space domain awareness</p>
+                <h3>Optical UTC exposure midpoints</h3>
+                <p>
+                  Verify tracking and scientific camera timestamps to tens of microseconds, backed
+                  by open-source gateware and firmware you can audit end to end.
+                </p>
+              </article>
+              <article class="sz-app" style="--c:#ff9e64">
+                <p class="sz-tag">Machine vision &amp; mocap</p>
+                <h3>Multi-camera &amp; strobe alignment</h3>
+                <p>
+                  Combine the 15.26 µs reflected-Gray LED array with 100 ns SMA trigger-in and
+                  trigger-out timing to verify frame grabbers, strobes, and multi-cam rigs.
+                </p>
+              </article>
+              <article class="sz-app" style="--c:#bb9af7">
+                <p class="sz-tag">Virtual production &amp; cinema</p>
+                <h3>Beyond millisecond SMPTE slates</h3>
+                <p>
+                  Four redundant rows spanning 36 mm expose rolling-shutter readout rate, camera
+                  tracking latency, and LED-wall genlock offset in a single frame.
+                </p>
+              </article>
+            </div>
           </section>
 
           <section id="video" aria-labelledby="video-title">
@@ -390,6 +434,80 @@
             </p>
           </section>
 
+          <section id="specs" aria-labelledby="specs-title">
+            <h2 id="specs-title">Accuracy &amp; uncertainty budget</h2>
+            <p>
+              Measured and bounded Rev A timing budget from the
+              <a href="docs/StratumZero-datasheet.pdf">1-page technical datasheet</a> and user
+              manual. USB, Wi-Fi, and the web server never sit in the hardware timing path.
+            </p>
+            <div class="table-scroll">
+              <table class="sz-spec-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Typical performance</th>
+                    <th scope="col">Limiting factor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>GNSS 1 PPS input</td>
+                    <td>30 ns RMS</td>
+                    <td>u-blox MAX-M10S receiver</td>
+                  </tr>
+                  <tr>
+                    <td>Hardware tick</td>
+                    <td>100 ns</td>
+                    <td>10 MHz OCXO (Rev A)</td>
+                  </tr>
+                  <tr>
+                    <td>Trigger-in edge (single)</td>
+                    <td>≈ 30 ns RMS</td>
+                    <td>Tick quantisation</td>
+                  </tr>
+                  <tr>
+                    <td>Trigger-in edge (100× avg)</td>
+                    <td>≈ 3 ns</td>
+                    <td>GNSS bias</td>
+                  </tr>
+                  <tr>
+                    <td>Trigger-out start</td>
+                    <td>Exact 100 ns tick</td>
+                    <td>FPGA scheduler</td>
+                  </tr>
+                  <tr>
+                    <td>LED bit transition</td>
+                    <td>≈ 30–45 ns + fixed LED delay</td>
+                    <td>Tick + PPS jitter</td>
+                  </tr>
+                  <tr>
+                    <td>Camera optical decode</td>
+                    <td>≈ 0.6–5 µs / row / frame</td>
+                    <td>Exposure &amp; SNR</td>
+                  </tr>
+                  <tr>
+                    <td>NTP over Wi-Fi</td>
+                    <td>≈ 0.1–1 ms</td>
+                    <td>Wi-Fi jitter</td>
+                  </tr>
+                  <tr>
+                    <td>Holdover (1 hr, no GNSS)</td>
+                    <td>≈ 0.3–4 µs</td>
+                    <td>OCXO temperature drift (LEDs blank outside <code>RUN</code>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="sz-callout">
+              <strong>Transparency note (Rev A):</strong> LED turn-on delay, the ~0.7 µs trigger-in
+              RC filter delay, receiver pulse quantisation error (logged, not applied), and antenna
+              cable delay beyond receiver configuration are uncompensated in Rev A firmware; include
+              them in absolute sub-microsecond budgets. Outside GNSS-locked <code>RUN</code>, the
+              LED array blanks automatically so StratumZero never displays an unverified time word.
+            </div>
+          </section>
+
           <section id="api" aria-labelledby="api-title">
             <h2 id="api-title">Built for agents</h2>
             <p>
@@ -509,10 +627,189 @@ curl -s -X POST $DEV/api/calibration/session -d '{"action":"stop"}'</code></pre>
             </figure>
           </section>
 
-          <section id="quote" class="sz-quote" aria-label="Request a quote">
-            <a class="btn primary" href="mailto:matthew.goodman@renphil.org?subject=StratumZero%20quote%20request"
-              >Request a Quote <span aria-hidden="true">↗</span></a
-            >
+          <section id="editions" aria-labelledby="editions-title">
+            <h2 id="editions-title">Editions &amp; pricing</h2>
+            <p>
+              We are releasing <strong>50 serialized Early Access units</strong>
+              (<code>SZ&#8209;A&#8209;0001</code> through <code>SZ&#8209;A&#8209;0050</code>) at <strong>$3,000</strong>
+              before transitioning production to the <strong>$6,000 CNC Aluminum Pro Edition</strong>
+              with 2-year traceable calibration.
+            </p>
+            <div class="sz-tiers">
+              <article class="sz-tier featured">
+                <div class="sz-tier-head">
+                  <span class="sz-tier-sku">SZ-A-EA · Rev A</span>
+                  <span class="sz-tier-badge">50 units · SZ-A-0001–0050</span>
+                </div>
+                <h3>Early Access</h3>
+                <p class="sz-tier-price">
+                  <span class="amount">$3,000</span>
+                  <span class="note">per unit · 50% off Pro</span>
+                </p>
+                <ul class="sz-tier-list">
+                  <li>
+                    <strong>Rev A hardware:</strong> u-blox MAX-M10S GNSS, 10 MHz OCXO (100 ns tick),
+                    15.26 µs reflected-Gray / binary LED word, SMA trigger I/O, Stratum 1 NTP, and
+                    JSON REST/SSE API.
+                  </li>
+                  <li>
+                    <strong>PA-CF enclosure:</strong> carbon-fiber nylon case with laser-marked
+                    <code>SERIAL</code>, <code>MAC</code>, <code>MADE</code>, <code>CAL DUE</code>,
+                    and QR back plate, plus blind 1/4-20 tripod mount.
+                  </li>
+                  <li>
+                    <strong>Bench acceptance report</strong> plus <strong>$1,500 upgrade credit</strong>
+                    toward a Pro Edition unit.
+                  </li>
+                  <li>
+                    <strong>Complete kit:</strong> hard transport case with custom foam, active GNSS
+                    antenna, SMA test lead, USB-C PD cable, and Quick-Start card.
+                  </li>
+                </ul>
+                <div class="sz-tier-foot">
+                  <a
+                    class="btn primary"
+                    href="mailto:matthew.goodman@renphil.org?subject=StratumZero%20Early%20Access%20(SZ-A-EA)%20reservation"
+                    >Reserve Early Access <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </article>
+
+              <article class="sz-tier">
+                <div class="sz-tier-head">
+                  <span class="sz-tier-sku">SZ-B-PRO · Rev B</span>
+                  <span class="sz-tier-badge">Next production run</span>
+                </div>
+                <h3>Pro Edition</h3>
+                <p class="sz-tier-price">
+                  <span class="amount">$6,000</span>
+                  <span class="note">per unit · traceable cal included</span>
+                </p>
+                <ul class="sz-tier-list">
+                  <li>
+                    <strong>Rev B hardware:</strong> 80 MHz PLL timebase (12.5 ns hardware tick),
+                    shielded OCXO and Wi-Fi RF zones, and holdover display support.
+                  </li>
+                  <li>
+                    <strong>CNC aluminum enclosure:</strong> bead-blasted, black-anodised 6061-T6
+                    aluminum chassis with laser-marked data plate and 1/4-20 tripod mount.
+                  </li>
+                  <li>
+                    <strong>2-year traceable calibration certificate:</strong> signed as-found /
+                    as-left report covering GNSS PPS, SMA trigger I/O, and photodiode optical delay.
+                  </li>
+                  <li>
+                    <strong>Complete kit:</strong> hard transport case, active GNSS antenna, SMA test
+                    lead, USB-C PD cable, Quick-Start card, and calibration certificate.
+                  </li>
+                </ul>
+                <div class="sz-tier-foot">
+                  <a
+                    class="btn"
+                    href="mailto:matthew.goodman@renphil.org?subject=StratumZero%20Pro%20Edition%20(SZ-B-PRO)%20waitlist%20%2F%20quote"
+                    >Join Pro Waitlist <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </article>
+            </div>
+
+            <div class="sz-recal">
+              <div class="sz-recal-copy">
+                <h3>Biennial Traceable Recalibration</h3>
+                <p>
+                  Tied to the laser-etched <code>CAL DUE</code> date on the back plate: as-found and
+                  as-left PPS, trigger I/O, and photodiode optical-delay verification with an updated
+                  signed certificate. See the
+                  <a href="docs/StratumZero-calibration-certificate-sample.pdf">sample certificate (PDF)</a>.
+                </p>
+              </div>
+              <div class="sz-recal-price">
+                <span class="amount">$950</span>
+                <span class="sku">SZ-CAL-2Y · 2-year renewal</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="quote" aria-labelledby="quote-title">
+            <h2 id="quote-title">Procurement &amp; quotes</h2>
+            <p>
+              Purchase Orders (Net-30), ACH/wire transfer, and corporate credit cards are accepted.
+              Download the ready-to-file 1-page PDFs below or email for a same-day formal quote and W-9.
+            </p>
+            <div class="sz-doc-grid">
+              <a class="sz-doc-card" href="docs/StratumZero-datasheet.pdf">
+                <span class="sz-doc-kicker">1-page PDF · Specs</span>
+                <strong>Technical Datasheet</strong>
+                <span class="sz-doc-desc">
+                  Hardware architecture, Rev A accuracy budget, included kit, and pricing for
+                  Early Access, Pro, and Recalibration.
+                </span>
+                <span class="sz-doc-cta">Download PDF ↓</span>
+              </a>
+              <a class="sz-doc-card" href="docs/StratumZero-sole-source-justification.pdf">
+                <span class="sz-doc-kicker">1-page PDF · Purchasing</span>
+                <strong>Sole-Source Justification</strong>
+                <span class="sz-doc-desc">
+                  Ready-to-file technical justification for university, lab, and corporate buying
+                  thresholds above $2,500.
+                </span>
+                <span class="sz-doc-cta">Download PDF ↓</span>
+              </a>
+              <a class="sz-doc-card" href="docs/StratumZero-calibration-certificate-sample.pdf">
+                <span class="sz-doc-kicker">1-page PDF · Metrology</span>
+                <strong>Sample Calibration Certificate</strong>
+                <span class="sz-doc-desc">
+                  Example as-found / as-left electrical trigger and photodiode optical-delay
+                  certificate for Pro Edition and SZ-CAL-2Y.
+                </span>
+                <span class="sz-doc-cta">Download PDF ↓</span>
+              </a>
+            </div>
+
+            <div class="sz-faq">
+              <details>
+                <summary>Do you accept Purchase Orders and Net-30 terms?</summary>
+                <p>
+                  Yes. Corporate credit cards, ACH/wire transfer, and Net-30 Purchase Orders are
+                  supported for universities, national labs, and commercial teams. A formal quote PDF
+                  and W-9 are issued same-day on request.
+                </p>
+              </details>
+              <details>
+                <summary>My institution requires three quotes above $2,500 — can you help?</summary>
+                <p>
+                  Yes. Attach the
+                  <a href="docs/StratumZero-sole-source-justification.pdf">Sole-Source Justification (PDF)</a>
+                  and <a href="docs/StratumZero-datasheet.pdf">1-Page Datasheet (PDF)</a> to your
+                  requisition; we can also populate institutional vendor forms or provide a tailored
+                  technical memo.
+                </p>
+              </details>
+              <details>
+                <summary>Is the design still open source if we buy turnkey units?</summary>
+                <p>
+                  Yes. All KiCad hardware files, iCE40 Verilog gateware, and ESP32-S2 Rust firmware
+                  remain MIT-licensed in
+                  <a href="https://github.com/OrbitalCommons/stratumzero">OrbitalCommons/stratumzero</a>,
+                  so your team gets serialized, tested hardware without a closed timing black box.
+                </p>
+              </details>
+              <details>
+                <summary>What power supply and GNSS setup does StratumZero require?</summary>
+                <p>
+                  Any USB-C Power Delivery source offering 5 V at ≥ 1.5 A (including a laptop port)
+                  and a sky view for the included active SMA GNSS antenna. OCXO warm-up takes
+                  3 minutes; the LED word stays blank until GNSS lock enters <code>RUN</code>.
+                </p>
+              </details>
+            </div>
+
+            <div class="sz-quote-bar">
+              <a class="btn primary" href="mailto:matthew.goodman@renphil.org?subject=StratumZero%20quote%20request"
+                >Request a Quote / PO <span aria-hidden="true">↗</span></a
+              >
+              <a class="btn" href="docs/StratumZero-datasheet.pdf">1-Page Datasheet (PDF)</a>
+            </div>
           </section>
 
         </div>
